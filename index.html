@@ -217,7 +217,7 @@ tr.total td { font-weight: 700; }
 tr.total { background: var(--best-bg); }
 
 .ref-table { overflow-x: auto; }
-.ref-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 460px; }
+.ref-table table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 0; }
 .ref-table th, .ref-table td { padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--line); text-align: left; }
 .ref-table td.num { font-variant-numeric: tabular-nums; text-align: right; }
 .ref-table tr.highlight td { background: var(--best-bg); font-weight: 700; }
@@ -308,6 +308,15 @@ footer.site-footer a { color: var(--accent); }
 .related-tools a { color: var(--accent); font-weight: 700; text-decoration: none; }
 .related-tools a:hover { text-decoration: underline; }
 .related-tools li p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.85rem; }
+/* スマホで表が画面からはみ出さないように（2026-11-17） */
+@media (max-width: 600px) {
+  .ref-table table { font-size: 0.8rem; }
+  .ref-table th, .ref-table td { padding: 0.45rem 0.3rem; }
+  .ref-table th, .ref-table td:first-child { white-space: normal; }
+  .ref-table td.nw { white-space: nowrap; }
+  .ref-table th:first-child, .ref-table td:first-child { min-width: 5em; position: sticky; left: 0; z-index: 1; background: var(--bg); box-shadow: 1px 0 0 var(--line); }
+  .ref-table tr.best td:first-child, .ref-table tr.total td:first-child, .ref-table tr.next td:first-child, .ref-table tr.highlight td:first-child { background: var(--best-bg, var(--bg)); }
+}
 </style>
 </head>
 <body>
@@ -426,9 +435,9 @@ footer.site-footer a { color: var(--accent); }
       <table>
         <thead><tr><th>区分</th><th class="num">所得税</th><th class="num">住民税</th></tr></thead>
         <tbody>
-          <tr><td>一般生命保険料（新・年8万円）</td><td class="num">40,000円</td><td class="num">28,000円</td></tr>
-          <tr><td>介護医療保険料（新・年5万円）</td><td class="num">32,500円</td><td class="num">26,500円</td></tr>
-          <tr class="total"><td>控除額の合計</td><td class="num">72,500円</td><td class="num">54,500円</td></tr>
+          <tr><td>一般生命保険料（新・年8万円）</td><td class="num nw">40,000円</td><td class="num nw">28,000円</td></tr>
+          <tr><td>介護医療保険料（新・年5万円）</td><td class="num nw">32,500円</td><td class="num nw">26,500円</td></tr>
+          <tr class="total"><td>控除額の合計</td><td class="num nw">72,500円</td><td class="num nw">54,500円</td></tr>
         </tbody>
       </table>
     </div>
@@ -453,9 +462,9 @@ footer.site-footer a { color: var(--accent); }
       <table>
         <thead><tr><th>区分</th><th class="num">所得税の上限（1区分）</th><th class="num">住民税の上限（1区分）</th><th>区分の数</th></tr></thead>
         <tbody>
-          <tr><td>新契約</td><td class="num">4万円（23歳未満の扶養親族がいる場合の一般は6万円）</td><td class="num">2.8万円</td><td>一般・介護医療・個人年金の3つ</td></tr>
-          <tr><td>旧契約</td><td class="num">5万円</td><td class="num">3.5万円</td><td>一般・個人年金の2つ</td></tr>
-          <tr class="total"><td>合計の上限</td><td class="num">12万円</td><td class="num">7万円</td><td></td></tr>
+          <tr><td>新契約</td><td class="num">4万円（23歳未満の扶養親族がいる場合の一般は6万円）</td><td class="num nw">2.8万円</td><td>一般・介護医療・個人年金の3つ</td></tr>
+          <tr><td>旧契約</td><td class="num nw">5万円</td><td class="num nw">3.5万円</td><td>一般・個人年金の2つ</td></tr>
+          <tr class="total"><td>合計の上限</td><td class="num nw">12万円</td><td class="num nw">7万円</td><td></td></tr>
         </tbody>
       </table>
     </div>
@@ -469,13 +478,13 @@ footer.site-footer a { color: var(--accent); }
       <table>
         <thead><tr><th>年間保険料（月額の目安）</th><th>所得税の控除額</th><th>住民税の控除額</th><th>節税額（所得税率5%）</th><th>節税額（所得税率10%）</th></tr></thead>
         <tbody>
-          <tr><td>1万円（月833円）</td><td>10,000円</td><td>10,000円</td><td>約1,510円</td><td>約2,020円</td></tr>
-          <tr><td>2万円（月1,667円）</td><td>20,000円</td><td>16,000円</td><td>約2,620円</td><td>約3,640円</td></tr>
-          <tr><td>3万円（月2,500円）</td><td>25,000円</td><td>21,000円</td><td>約3,380円</td><td>約4,650円</td></tr>
-          <tr><td>4万円（月3,333円）</td><td>30,000円</td><td>24,000円</td><td>約3,930円</td><td>約5,460円</td></tr>
-          <tr><td>5万円（月4,167円）</td><td>32,500円</td><td>26,500円</td><td>約4,310円</td><td>約5,970円</td></tr>
-          <tr><td>6万円（月5,000円）</td><td>35,000円</td><td>28,000円（上限）</td><td>約4,590円</td><td>約6,370円</td></tr>
-          <tr><td>8万円超（月6,667円〜）</td><td>40,000円（上限）</td><td>28,000円（上限）</td><td>約4,840円</td><td>約6,880円</td></tr>
+          <tr><td>1万円（月833円）</td><td class="num nw">10,000円</td><td class="num nw">10,000円</td><td class="num nw">約1,510円</td><td class="num nw">約2,020円</td></tr>
+          <tr><td>2万円（月1,667円）</td><td class="num nw">20,000円</td><td class="num nw">16,000円</td><td class="num nw">約2,620円</td><td class="num nw">約3,640円</td></tr>
+          <tr><td>3万円（月2,500円）</td><td class="num nw">25,000円</td><td class="num nw">21,000円</td><td class="num nw">約3,380円</td><td class="num nw">約4,650円</td></tr>
+          <tr><td>4万円（月3,333円）</td><td class="num nw">30,000円</td><td class="num nw">24,000円</td><td class="num nw">約3,930円</td><td class="num nw">約5,460円</td></tr>
+          <tr><td>5万円（月4,167円）</td><td class="num nw">32,500円</td><td class="num nw">26,500円</td><td class="num nw">約4,310円</td><td class="num nw">約5,970円</td></tr>
+          <tr><td>6万円（月5,000円）</td><td class="num nw">35,000円</td><td>28,000円（上限）</td><td class="num nw">約4,590円</td><td class="num nw">約6,370円</td></tr>
+          <tr><td>8万円超（月6,667円〜）</td><td>40,000円（上限）</td><td>28,000円（上限）</td><td class="num nw">約4,840円</td><td class="num nw">約6,880円</td></tr>
         </tbody>
       </table>
     </div>
@@ -488,9 +497,9 @@ footer.site-footer a { color: var(--accent); }
       <table>
         <thead><tr><th>年間の保険料（すべて新契約）</th><th class="num">所得税の控除額</th><th class="num">住民税の控除額</th></tr></thead>
         <tbody>
-          <tr><td>一般（死亡保険など）8万円のみ</td><td class="num">40,000円</td><td class="num">28,000円</td></tr>
-          <tr><td>一般8万円＋介護医療（医療保険など）5万円</td><td class="num">72,500円</td><td class="num">54,500円</td></tr>
-          <tr><td>一般8万円＋介護医療5万円＋個人年金8万円</td><td class="num">112,500円</td><td class="num">70,000円</td></tr>
+          <tr><td>一般（死亡保険など）8万円のみ</td><td class="num nw">40,000円</td><td class="num nw">28,000円</td></tr>
+          <tr><td>一般8万円＋介護医療（医療保険など）5万円</td><td class="num nw">72,500円</td><td class="num nw">54,500円</td></tr>
+          <tr><td>一般8万円＋介護医療5万円＋個人年金8万円</td><td class="num nw">112,500円</td><td class="num nw">70,000円</td></tr>
         </tbody>
       </table>
     </div>
