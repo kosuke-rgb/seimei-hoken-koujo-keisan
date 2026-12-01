@@ -402,6 +402,14 @@ footer.site-footer a { color: var(--accent); }
     </div>
   </section>
 
+  <div class="pr-box" id="furusatoBox">
+    <span class="pr-label">12月31日まで</span>
+    <p class="pr-lede">2026年分のふるさと納税は<strong>12月31日の寄附まで</strong>です。年末調整が終わる今の時期は年収がほぼ確定しているので、上限額をいちばん正確に出せます。生命保険料控除を受ける人も、年収を入れるだけで自己負担2,000円で寄附できる上限額を計算できます。</p>
+    <div class="pr-banner pr-cta-wrap">
+      <a href="https://webtools-labs.com/furusato-nozei-keisan/?from=seimei" id="furusatoLink" class="pr-cta">ふるさと納税の上限額を計算する</a>
+    </div>
+  </div>
+
   <div class="pr-box">
     <span class="pr-label">PR</span>
     <p class="pr-lede" id="prCapHint" hidden></p>
@@ -823,6 +831,31 @@ document.addEventListener('click', function (e) {
   var m = a.href.match(/a8mat=([^&]+)/);
   gtag('event', 'pr_click', { ad_id: m ? decodeURIComponent(m[1]) : '', ad_text: a.textContent.trim().slice(0, 80) });
 });
+</script>
+<script>
+// ふるさと納税ツールへ、このページの入力値を引き継ぐ
+(function () {
+  var link = document.getElementById('furusatoLink');
+  if (!link) return;
+  var map = {};
+  function update() {
+    var q = ['from=seimei'];
+    Object.keys(map).forEach(function (key) {
+      var el = document.getElementById(map[key]);
+      if (!el) return;
+      if (el.type === 'checkbox') { if (el.checked) q.push(key + '=1'); return; }
+      var v = Math.round(Number(el.value) || 0);
+      if (v > 0) q.push(key + '=' + v);
+    });
+    link.href = 'https://webtools-labs.com/furusato-nozei-keisan/?' + q.join('&');
+  }
+  document.addEventListener('input', update);
+  document.addEventListener('change', update);
+  update();
+  link.addEventListener('click', function () {
+    if (typeof gtag === 'function') gtag('event', 'furusato_handoff', { from_page: 'seimei' });
+  });
+})();
 </script>
 </body>
 </html>
