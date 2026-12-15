@@ -409,9 +409,16 @@ footer.site-footer a { color: var(--accent); }
 
   <div class="pr-box" id="furusatoBox">
     <span class="pr-label">12月31日まで</span>
+    <p class="pr-lede" id="furusatoDyn" hidden></p>
     <p class="pr-lede">2026年分のふるさと納税は<strong>12月31日の寄附まで</strong>です。年末調整が終わる今の時期は年収がほぼ確定しているので、上限額をいちばん正確に出せます。生命保険料控除を受ける人も、年収を入れるだけで自己負担2,000円で寄附できる上限額を計算できます。</p>
     <div class="pr-banner pr-cta-wrap">
       <a href="https://webtools-labs.com/furusato-nozei-keisan/?from=seimei" id="furusatoLink" class="pr-cta">ふるさと納税の上限額を計算する</a>
+    </div>
+    <p class="pr-lede furusato-shops-lede">上限額の目安が分かっている方は、ここからそのままお礼の品を選んで寄附できます（カード決済なら12月31日の申し込みまで今年分）。</p>
+    <div class="pr-banner pr-cta-wrap">
+      <a href="https://a.r10.to/hg49bK" target="_blank" rel="nofollow noopener" class="pr-cta">楽天ふるさと納税でお礼の品を探す</a>
+      <a href="https://px.a8.net/svt/ejp?a8mat=4BILSV+CY6GZM+54OC+5YJRM" rel="nofollow" class="pr-cta" style="margin-left:0.6rem;">au PAY ふるさと納税で探す</a>
+      <img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BILSV+CY6GZM+54OC+5YJRM" alt="">
     </div>
   </div>
 
@@ -805,6 +812,7 @@ footer.site-footer a { color: var(--accent); }
       '<div class="summary-card"><div class="label">税金が安くなる目安（年間）</div><div class="value">約' + yen(saveIT + saveRT) + '</div><div class="sub">所得税 約' + yen(saveIT) + '＋住民税 約' + yen(saveRT) + '</div></div>';
 
     capHint(v.generalNew, v.generalOld, v.medical, v.pensionNew, v.pensionOld, kids);
+    window.__lastSave = saveIT + saveRT; if (window.__onSave) window.__onSave(saveIT + saveRT);
     resultBody.innerHTML =
       '<tr><td>一般生命保険料' + (kids ? '（子育て世帯の特例）' : '') + '</td><td class="num">' + yen(gIT) + '</td><td class="num">' + yen(gRT) + '</td></tr>' +
       '<tr><td>介護医療保険料</td><td class="num">' + yen(mIT) + '</td><td class="num">' + yen(mRT) + '</td></tr>' +
@@ -861,10 +869,10 @@ footer.site-footer a { color: var(--accent); }
 <script>
 // A8広告のクリックをGA4に記録（どのページ・どの広告がクリックされたか）
 document.addEventListener('click', function (e) {
-  var a = e.target.closest ? e.target.closest('a[href*="px.a8.net"]') : null;
+  var a = e.target.closest ? e.target.closest('a[href*="px.a8.net"], a[href*="a.r10.to"]') : null;
   if (!a || typeof gtag !== 'function') return;
   var m = a.href.match(/a8mat=([^&]+)/);
-  gtag('event', 'pr_click', { ad_id: m ? decodeURIComponent(m[1]) : '', ad_text: a.textContent.trim().slice(0, 80) });
+  gtag('event', 'pr_click', { ad_id: m ? decodeURIComponent(m[1]) : a.href.replace(/^https?:\/\//, ''), ad_text: a.textContent.trim().slice(0, 80) });
 });
 </script>
 <script>
@@ -890,6 +898,33 @@ document.addEventListener('click', function (e) {
   link.addEventListener('click', function () {
     if (typeof gtag === 'function') gtag('event', 'furusato_handoff', { from_page: 'seimei' });
   });
+})();
+</script>
+<script>
+// ふるさと納税の枠: 残り日数を表示し、2027年になったら隠す（年内の寄附が今年分になるため）
+(function () {
+  var box = document.getElementById('furusatoBox');
+  if (!box) return;
+  var end = new Date('2026-12-31T23:59:59+09:00').getTime();
+  var now = Date.now();
+  if (now > end) { box.style.display = 'none'; return; }
+  var days = Math.ceil((end - now) / 86400000);
+  var label = box.querySelector('.pr-label');
+  if (label) label.textContent = '12月31日まで（あと' + days + '日）・PR';
+})();
+</script>
+<script>
+// 計算結果（控除で安くなる額）に合わせて、ふるさと納税の枠の一言を変える
+(function () {
+  var el = document.getElementById('furusatoDyn');
+  if (!el) return;
+  function yen(n) { return Math.round(n).toLocaleString('ja-JP') + '円'; }
+  window.__onSave = function (save) {
+    if (!(save > 0)) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = '入力した保険料なら、控除で税金が<strong>年に約' + yen(save) + '</strong>安くなります。ふるさと納税はこれとは別枠で、自己負担2,000円でお礼の品を受け取れます。保険料の控除が増えると上限額はわずかに下がるので、上限額を確かめてから寄附すると安心です。';
+  };
+  if (typeof window.__lastSave === 'number') window.__onSave(window.__lastSave);
 })();
 </script>
 </body>
